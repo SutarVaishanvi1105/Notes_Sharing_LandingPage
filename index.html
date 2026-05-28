@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoteNest – Academic Notes Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="ticon"></span><span id="tmsg"></span></div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <div class="nav-brand" onclick="nav('home')">
+    <div class="brand-mark">📚</div>
+    <span class="brand-name">Note<span>Nest</span></span>
+  </div>
+
+  <div class="nav-center">
+    <button class="nav-pill active" data-page="home"   onclick="nav('home',this)">Home</button>
+    <button class="nav-pill"        data-page="browse" onclick="nav('browse',this)">Browse</button>
+    <button class="nav-pill"        data-page="upload" onclick="nav('upload',this)">Upload</button>
+    <button class="nav-pill"        data-page="profile"onclick="nav('profile',this)">My Notes</button>
+    <button class="nav-pill"        data-page="faq"    onclick="nav('faq',this)">FAQ</button>
+  </div>
+
+  <div class="nav-right">
+    <span class="theme-label" id="theme-lbl">Dark</span>
+    <div class="theme-btn" onclick="toggleTheme()" id="theme-btn" title="Toggle theme">
+      <div class="theme-knob" id="theme-knob">🌙</div>
+    </div>
+    <button class="btn-outline" onclick="toast('👋','Sign in coming soon!')">Sign In</button>
+    <button class="btn-cta"     onclick="nav('upload')">Upload ↑</button>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="pg-home">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 12,400+ notes shared this semester</div>
+    <h1 class="hero-title">
+      Share Knowledge.<br>
+      <span class="line2"><span class="hl">Ace Every Exam.</span></span>
+    </h1>
+    <p class="hero-sub">Upload, discover and download quality academic notes — a community-powered platform built by students, for students.</p>
+    <div class="hero-actions">
+      <button class="btn-hero-primary" onclick="nav('browse')">🔍 Browse Notes</button>
+      <button class="btn-hero-secondary" onclick="nav('upload')">⬆ Upload Notes</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num">12<span>K+</span></div><div class="hstat-lbl">Notes Available</div></div>
+      <div class="hstat"><div class="hstat-num">3.<span>4K</span></div><div class="hstat-lbl">Active Students</div></div>
+      <div class="hstat"><div class="hstat-num">80<span>+</span></div><div class="hstat-lbl">Subjects</div></div>
+      <div class="hstat"><div class="hstat-num">98<span>%</span></div><div class="hstat-lbl">Satisfaction</div></div>
+    </div>
+  </div>
+
+  <div class="features-wrap">
+    <p class="section-eyebrow">Why NoteNest?</p>
+    <h2 class="section-title">Everything You Need<br>to Succeed</h2>
+    <p class="section-sub">Built for collaboration — upload once, help hundreds of students prepare better.</p>
+    <div class="feat-grid">
+      <div class="feat-card" onclick="nav('upload')">
+        <div class="feat-ico" style="background:rgba(99,179,237,0.1);border-color:rgba(99,179,237,0.2)">📥</div>
+        <h3>Easy Upload</h3>
+        <p>Drag-and-drop PDF, DOC, PPT files. Add subject tags so your notes get discovered.</p>
+      </div>
+      <div class="feat-card" onclick="nav('browse')">
+        <div class="feat-ico" style="background:rgba(104,211,145,0.1);border-color:rgba(104,211,145,0.2)">🔍</div>
+        <h3>Smart Search</h3>
+        <p>Filter by subject, branch, file type or keyword. Find exactly what you need in seconds.</p>
+      </div>
+      <div class="feat-card" onclick="toast('📄','Download feature active!')">
+        <div class="feat-ico" style="background:rgba(246,173,85,0.1);border-color:rgba(246,173,85,0.2)">📄</div>
+        <h3>Instant Download</h3>
+        <p>One-click offline access. Build a personal library of your best study materials.</p>
+      </div>
+      <div class="feat-card" onclick="nav('browse')">
+        <div class="feat-ico" style="background:rgba(183,148,244,0.1);border-color:rgba(183,148,244,0.2)">⭐</div>
+        <h3>Community Rated</h3>
+        <p>Peer upvotes surface the best content. Quality rises to the top automatically.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BROWSE ═══ -->
+<div class="page" id="pg-browse">
+  <div class="page-wrap">
+    <div class="page-header">
+      <h1>Browse Notes</h1>
+      <p>Discover quality notes shared by your peers</p>
+    </div>
+
+    <div class="search-panel">
+      <div class="search-bar">
+        <div class="search-field">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="sq" placeholder="Search by keyword, topic, professor…" oninput="filterNotes()">
+        </div>
+        <select class="sel" id="sf" onchange="filterNotes()">
+          <option value="">All Subjects</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+          <option>Computer Science</option>
+          <option>Data Structures</option>
+          <option>Electronics</option>
+          <option>Economics</option>
+        </select>
+        <select class="sel" id="tf" onchange="filterNotes()">
+          <option value="">All Types</option>
+          <option>PDF</option>
+          <option>DOC</option>
+          <option>PPT</option>
+        </select>
+      </div>
+      <div class="tag-row" id="chips">
+        <span class="chip on"  data-t="">All Topics</span>
+        <span class="chip"     data-t="exam">Exam Prep</span>
+        <span class="chip"     data-t="lab">Lab / Practical</span>
+        <span class="chip"     data-t="short">Quick Notes</span>
+        <span class="chip"     data-t="detailed">Detailed</span>
+        <span class="chip"     data-t="diagram">Diagrams</span>
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <div class="results-count">Showing <b id="rcount">12</b> notes</div>
+    </div>
+    <div class="notes-grid" id="notesGrid"></div>
+  </div>
+</div>
+
+<!-- ═══ UPLOAD ═══ -->
+<div class="page" id="pg-upload">
+  <div class="upload-outer">
+    <div class="page-header">
+      <h1>Upload Notes</h1>
+      <p>Share your knowledge with fellow students</p>
+    </div>
+    <div class="upload-box">
+      <div class="drop-area" id="dropArea"
+        ondragover="event.preventDefault();this.classList.add('over')"
+        ondragleave="this.classList.remove('over')"
+        ondrop="handleDrop(event)"
+        onclick="document.getElementById('fInput').click()">
+        <span class="drop-emoji">📎</span>
+        <h3>Drop your file here</h3>
+        <p>or click to browse from your device</p>
+        <div class="fmt-row">
+          <span class="fmt-tag">PDF</span><span class="fmt-tag">DOC</span>
+          <span class="fmt-tag">DOCX</span><span class="fmt-tag">PPT</span><span class="fmt-tag">PPTX</span>
+        </div>
+      </div>
+      <input type="file" id="fInput" accept=".pdf,.doc,.docx,.ppt,.pptx" style="display:none" onchange="pickFile(this.files[0])">
+
+      <div class="chosen-file" id="chosenFile">
+        <span>📄</span>
+        <span class="chosen-name" id="chosenName"></span>
+        <span class="chosen-size" id="chosenSize"></span>
+        <button class="clear-btn" onclick="clearFile()" title="Remove">✕</button>
+      </div>
+
+      <div class="progress-wrap" id="progWrap"><div class="progress-fill" id="progFill"></div></div>
+      <div class="up-success"   id="upOk">✅ Notes uploaded successfully! Now live in the library.</div>
+
+      <div class="fg"><label class="flabel">Note Title *</label><input class="finput" id="uTitle" placeholder="e.g. Chapter 3 – Differential Equations"></div>
+      <div class="frow">
+        <div class="fg"><label class="flabel">Subject *</label>
+          <select class="fsel" id="uSubject">
+            <option value="">Select subject…</option>
+            <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
+            <option>Computer Science</option><option>Data Structures</option>
+            <option>Electronics</option><option>Economics</option>
+          </select>
+        </div>
+        <div class="fg"><label class="flabel">Course / Branch</label><input class="finput" id="uCourse" placeholder="e.g. B.Tech CSE Sem 3"></div>
+      </div>
+      <div class="fg"><label class="flabel">Description</label><textarea class="ftextarea" id="uDesc" rows="3" placeholder="Brief description of what these notes cover…"></textarea></div>
+      <div class="fg"><label class="flabel">Tags (comma separated)</label><input class="finput" id="uTags" placeholder="e.g. calculus, integration, exam, formulas"></div>
+      <button class="submit-btn" onclick="doUpload()">⬆ &nbsp;Publish Notes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROFILE ═══ -->
+<div class="page" id="pg-profile">
+  <div class="page-wrap">
+    <div class="profile-hero">
+      <div class="profile-avi">VS</div>
+      <div class="profile-details">
+        <h2> Vaishnavi Sutar</h2>
+        <p>B.Tech Computer Engineering · Semester  4· Panvel</p>
+        <div class="profile-kpis">
+          <div class="kpi"><strong>14</strong><small>Uploaded</small></div>
+          <div class="kpi"><strong>2.3K</strong><small>Downloads</small></div>
+          <div class="kpi"><strong>4.8★</strong><small>Avg Rating</small></div>
+          <div class="kpi"><strong>980</strong><small>Likes Earned</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabstrip" id="tabstrip">
+      <button class="tabpill on" onclick="switchTab('uploads',this)">My Uploads</button>
+      <button class="tabpill"    onclick="switchTab('saved',this)">Saved</button>
+      <button class="tabpill"    onclick="switchTab('settings',this)">Settings</button>
+    </div>
+
+    <div id="t-uploads"><div class="notes-grid" id="myGrid"></div></div>
+    <div id="t-saved"   style="display:none"><div class="notes-grid" id="savedGrid"></div></div>
+    <div id="t-settings" style="display:none">
+      <div class="upload-box" style="max-width:580px">
+        <div class="fg"><label class="flabel">Display Name</label><input class="finput" value="Vaishnavi Sutar"></div>
+        <div class="fg"><label class="flabel">Email</label><input class="finput" value="vaishnavi@example.com"></div>
+        <div class="frow">
+          <div class="fg"><label class="flabel">Course</label><input class="finput" value="B.Tech CSE"></div>
+          <div class="fg"><label class="flabel">Semester</label>
+            <select class="fsel"><option selected>4</option><option>1</option><option>2</option><option>3</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="toast('✅','Profile saved successfully!')" style="max-width:200px;padding:0.8rem">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FAQ ═══ -->
+<div class="page" id="pg-faq">
+  <div class="faq-wrap">
+    <p class="section-eyebrow" style="margin-bottom:0.6rem">Help Center</p>
+    <h1 class="section-title" style="margin-bottom:0.6rem">Frequently Asked Questions</h1>
+    <p class="section-sub" style="margin-bottom:2.5rem">Everything you need to know about using NoteNest.</p>
+    <div id="faqList"></div>
+  </div>
+</div>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <div class="brand-mark">📚</div>
+      <h2>Note<span>Nest</span></h2>
+      <p>A student-driven platform to share and discover academic notes easily.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="#" onclick="nav('home')">Home</a>
+      <a href="#" onclick="nav('browse')">Browse Notes</a>
+      <a href="#" onclick="nav('upload')">Upload Notes</a>
+      <a href="#" onclick="nav('profile')">My Notes</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 NoteNest. Built with ❤️ for students.</p>
+  </div>
+</footer>
+<script type="text/javascript" src="script.js"></script>
+</body>
+</html>
